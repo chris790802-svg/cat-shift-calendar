@@ -38,7 +38,8 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 場景：森林草原（ChatGPT 產生的背景圖）、飄過去的雲、站在草地上的貓咪 */
-.scene{position:relative;flex:none;height:118px;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sky1) center bottom/cover no-repeat;box-shadow:0 4px 0 var(--line)}
+/* 高度跟著背景圖 3:1 的比例走，手機上整張森林都看得到；寬螢幕最高 170px，裁掉的是上方天空 */
+.scene{position:relative;flex:none;aspect-ratio:3/1;max-height:170px;width:100%;container-type:size;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sky1) center 70%/cover no-repeat;box-shadow:0 4px 0 var(--line)}
 .scene .cloud{top:14px;animation:drift 40s linear infinite;z-index:1}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(calc(760px + 80px))}}
 /* 標題不顯示在畫面上，只留給螢幕報讀 */
@@ -48,12 +49,13 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 .gear svg{width:22px;height:22px}
 .cloud{position:absolute;width:46px;height:16px;background:#fff;border-radius:20px;opacity:.9}
 .cloud::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;left:8px;top:-10px}
-.crew{position:absolute;right:58px;bottom:6px;z-index:2;display:flex;align-items:flex-end;gap:2px}
+.crew{position:absolute;right:4%;bottom:5%;z-index:2;display:flex;align-items:flex-end;gap:1%;max-width:92%}
 .crew button{all:unset;cursor:pointer;position:relative;display:block;transition:transform .15s}
 .crew button:hover{transform:translateY(-3px)}
 .crew button:focus-visible{outline:3px solid var(--or);border-radius:8px}
 .crew img,.pick img{width:auto;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.crew img{height:var(--h,64px)}
+/* 貓的高度 = 草原高度的 --h %（舊瀏覽器不支援 cqh 時退回固定像素） */
+.crew img{height:calc(var(--h,40) * 1.2px);height:calc(var(--h,40) * 1cqh)}
 /* 過去的日子：紅色貓掌印章 */
 .d .paw{position:absolute;left:50%;top:52%;width:76%;max-width:44px;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none;opacity:.82;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .bub{position:absolute;left:8px;right:58px;top:6px;z-index:5;width:fit-content;margin-left:auto;font-size:14px!important;line-height:1.35;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 12px;box-shadow:0 3px 0 var(--line)}
@@ -104,7 +106,8 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 /* 月曆 */
 .cal{padding:8px;margin:0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .mh{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex:none}
-.mh b{font-size:clamp(17px,4.8vw,22px);flex:1;text-align:center;white-space:nowrap}
+.mh b{font-size:clamp(18px,5.2vw,24px);flex:1;text-align:center;white-space:nowrap;line-height:1}
+.mh b small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-bottom:1px}
 .mh button{width:40px;padding:0;font-size:20px;flex:none}
 .mh .sm{width:auto;padding:0 8px;font-size:14px}
 .grid.paint{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -346,7 +349,8 @@ function renderStamps(){
 // 過去日子蓋的紅色貓掌印章（外圈＋肉球）
 const PAW=`<svg class="paw" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="#d62839" stroke-width="2.2"/><circle cx="20" cy="20" r="15" fill="none" stroke="#d62839" stroke-width=".9"/><g fill="#d62839"><ellipse cx="20" cy="25.5" rx="7" ry="5.8"/><ellipse cx="11.6" cy="18" rx="2.6" ry="3.3" transform="rotate(-20 11.6 18)"/><ellipse cx="16.6" cy="12.6" rx="2.7" ry="3.5" transform="rotate(-6 16.6 12.6)"/><ellipse cx="23.4" cy="12.6" rx="2.7" ry="3.5" transform="rotate(6 23.4 12.6)"/><ellipse cx="28.4" cy="18" rx="2.6" ry="3.3" transform="rotate(20 28.4 18)"/></g></svg>`;
 function renderCal(){
- $('mtitle').textContent=Y+' 年 '+(M+1)+' 月';
+ // 年份小字在上、月份大字在下，手機窄螢幕也放得下
+ $('mtitle').innerHTML='<small>'+Y+' 年</small>'+(M+1)+' 月';
  const first=new Date(Y,M,1).getDay(),dim=new Date(Y,M+1,0).getDate(),td=ymd(new Date()),cells=Math.ceil((first+dim)/7)*7;
  $('wdh').innerHTML=WD.split('').map(w=>`<div class="wd">${w}</div>`).join('');let h='';
  const cnt={},hh={};let tot=0,work=0,unset=0;
@@ -482,14 +486,14 @@ const ART={"bg": "data:image/webp;base64,UklGRhqJAABXRUJQVlA4WAoAAAAgAAAAdwUA0gE
 $('scene').style.backgroundImage=`url(${ART.bg})`;
 // id 沿用舊版，舊的設定與備份還能對上
 const CH=[
- {id:'station',name:'橘橘',desc:'橘虎斑・乖乖坐好',img:0,h:65,say:'喵～'},
- {id:'ctrl',name:'雪球',desc:'白貓・趴著睡覺',img:1,h:38,say:'呼嚕呼嚕…'},
- {id:'driver',name:'黑豆',desc:'黑貓白手套・跳起來',img:3,h:65,say:'喵嗚！'},
- {id:'chief',name:'花花',desc:'三花貓・翻肚撒嬌',img:2,h:64,say:'摸摸肚子～'},
- {id:'maint',name:'灰灰',desc:'灰虎斑・弓背生氣',img:4,h:69,say:'哈—！'},
- {id:'attend',name:'奶茶',desc:'暹羅貓・跟虎斑吵架',img:5,h:67,say:'喵喵喵！（吵架中）'}];
-// 貓咪依原圖比例顯示（趴著的比較矮），h 是在首頁草原上的高度
-const charSVG=id=>{const c=CH.find(c=>c.id===id);return `<img src="${ART.cats[c.img]}" alt="" style="--h:${c.h}px">`};
+ {id:'station',name:'橘橘',desc:'橘虎斑・乖乖坐好',img:0,h:38,say:'喵～'},
+ {id:'ctrl',name:'雪球',desc:'白貓・趴著睡覺',img:1,h:22,say:'呼嚕呼嚕…'},
+ {id:'driver',name:'黑豆',desc:'黑貓白手套・跳起來',img:3,h:38,say:'喵嗚！'},
+ {id:'chief',name:'花花',desc:'三花貓・翻肚撒嬌',img:2,h:37,say:'摸摸肚子～'},
+ {id:'maint',name:'灰灰',desc:'灰虎斑・弓背生氣',img:4,h:40,say:'哈—！'},
+ {id:'attend',name:'奶茶',desc:'暹羅貓・跟虎斑吵架',img:5,h:39,say:'喵喵喵！（吵架中）'}];
+// 貓咪依原圖比例顯示（趴著的比較矮），h 是佔草原高度的百分比
+const charSVG=id=>{const c=CH.find(c=>c.id===id);return `<img src="${ART.cats[c.img]}" alt="" style="--h:${c.h}">`};
 if(!Array.isArray(S.chars))S.chars=['station','ctrl'];
 function lineFor(id){const t=new Date(),v=getD(t),s=v&&T(v.s),tm=timeOf(v),nm=CH.find(c=>c.id===id).name;
  const tail=CH.find(c=>c.id===id).say;
