@@ -1,6 +1,6 @@
 // 離線快取：有網路時一律抓最新版（所以更新網站後朋友會拿到新版），沒網路時才用上次存下來的版本。
 // 班表資料不在這裡，是存在瀏覽器的 localStorage。
-const CACHE = 'shiftcal-v1';
+const CACHE = 'shiftcal-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

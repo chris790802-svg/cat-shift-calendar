@@ -41,7 +41,8 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 .scene{position:relative;flex:none;height:118px;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sky1) center bottom/cover no-repeat;box-shadow:0 4px 0 var(--line)}
 .scene .cloud{top:14px;animation:drift 40s linear infinite;z-index:1}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(calc(760px + 80px))}}
-.scene .title{position:absolute;left:12px;top:8px;z-index:3;display:flex;align-items:center;gap:6px}
+/* 標題不顯示在畫面上，只留給螢幕報讀 */
+.scene .title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .scene .title h1{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:3px 10px}
 .gear{position:absolute;right:8px;top:6px;z-index:4;width:44px;padding:0;display:grid;place-items:center;border-radius:50%}
 .gear svg{width:22px;height:22px}
