@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>我愛上班</title>
 <!-- 加入主畫面用：App 名稱、圖示、顏色 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,7 +38,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
-.wrap{max-width:620px;height:100dvh;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
+.wrap{max-width:620px;height:100dvh;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1{font:600 21px/1.2 var(--serif);margin:0}h2{font:600 19px/1.3 var(--serif);margin:0 0 10px}
 .num{font-variant-numeric:tabular-nums}
@@ -58,7 +58,7 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 .sw{background:var(--sb);color:var(--sf)}
 
 /* 上方工具列 */
-.mh{display:flex;align-items:center;gap:4px;flex:none}
+.mh{display:flex;align-items:center;gap:4px;flex:none;margin-bottom:3px}
 .mh button{min-width:40px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;flex:none}
 .mh svg{width:20px;height:20px}
 .mh b{font:600 23px/1 var(--serif);text-align:center;white-space:nowrap;min-width:56px}
@@ -169,12 +169,12 @@ textarea{padding:10px;width:100%;min-height:96px;resize:vertical}
 /* 設定視窗 */
 .set{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column}
 .set.on{display:flex}
-.set .sh{display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);max-width:620px;width:100%;margin:0 auto}
+.set .sh{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;border-bottom:1px solid var(--line);max-width:620px;width:100%;margin:0 auto}
 .set .sb{overflow-y:auto;flex:1;padding:0 12px 40px;max-width:620px;width:100%;margin:0 auto}
 /* 日期視窗 */
 .sheet{position:fixed;inset:0;background:rgba(30,24,18,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .sheet.on{display:flex}
-.panel{background:var(--card);width:100%;max-width:560px;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px max(20px,env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto}
+.panel{background:var(--card);width:100%;max-width:560px;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px max(20px,env(safe-area-inset-bottom));max-height:92vh;max-height:calc(96dvh - env(safe-area-inset-top,0px));overflow:auto}
 @media(min-width:620px){.sheet{align-items:center}.panel{border-radius:18px}}
 .panel h3{margin:0;font:600 22px/1.3 var(--serif)}
 .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
